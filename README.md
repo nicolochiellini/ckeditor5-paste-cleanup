@@ -12,6 +12,12 @@ It works next to the official `PasteFromOffice` plugin, which still does the str
 it and removes the rest. It matters most when General HTML Support (`htmlSupport`) allows all
 styles: without a cleanup, everything Word writes ends up in the saved HTML.
 
+It also ships **`PasteButtons`**: two toolbar buttons like CKEditor 4's, for people who
+prefer a button to a keyboard shortcut:
+
+- **Paste from Word** (`pasteFromWord`): pastes the formatted content, cleaned up as above;
+- **Paste as plain text** (`pastePlainText`): pastes only the text.
+
 ## Install
 
 ```sh
@@ -21,10 +27,11 @@ npm install ckeditor5-paste-cleanup
 ```js
 import { ClassicEditor } from '@ckeditor/ckeditor5-editor-classic';
 import { PasteFromOffice } from '@ckeditor/ckeditor5-paste-from-office';
-import { PasteCleanup } from 'ckeditor5-paste-cleanup';
+import { PasteButtons, PasteCleanup } from 'ckeditor5-paste-cleanup';
 
 ClassicEditor.create( element, {
-	plugins: [ /* ... */ PasteFromOffice, PasteCleanup ],
+	plugins: [ /* ... */ PasteFromOffice, PasteCleanup, PasteButtons ],
+	toolbar: [ /* ... */ 'pasteFromWord', 'pastePlainText' ],
 	pasteCleanup: {
 		// optional: see Configuration
 	}
@@ -71,6 +78,20 @@ CKEDITOR_5_CONFIGS = {
     },
 }
 ```
+
+## The paste buttons
+
+Each button reads the system clipboard with the browser's asynchronous Clipboard API and sends
+the content through the same pipeline as Ctrl+V, so `PasteFromOffice` and `PasteCleanup` apply
+to "Paste from Word" too. Browsers protect the clipboard, so:
+
+- the page must be served over **HTTPS** (or from `localhost`);
+- **Chrome** and **Edge** ask the user for permission the first time;
+- **Firefox** and **Safari** show a small "Paste" button to confirm, every time.
+
+When the clipboard cannot be read (refused, plain HTTP, old browser) the editor shows a warning
+that suggests Ctrl+V and Ctrl+Shift+V instead. Labels and messages are in English and Italian
+(the editor's `language`); the commands `pasteFromWord` and `pastePlainText` can be run from code.
 
 ## How it works
 

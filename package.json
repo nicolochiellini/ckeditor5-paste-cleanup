@@ -1,7 +1,7 @@
 {
   "name": "ckeditor5-paste-cleanup",
-  "version": "0.1.0",
-  "description": "CKEditor 5 plugin that cleans the styles, classes and attributes left over when pasting from Word, Google Docs, LibreOffice or web pages.",
+  "version": "0.2.0",
+  "description": "CKEditor 5 plugins that clean what is left over when pasting from Word, Google Docs, LibreOffice or web pages, plus \"Paste from Word\" and \"Paste as plain text\" toolbar buttons.",
   "keywords": [
     "ckeditor",
     "ckeditor5",
@@ -32,17 +32,24 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --import ./tests/setup.js --test tests/*.test.js"
+    "test": "node --import ./tests/setup.js --test --test-timeout=30000 --test-force-exit tests/*.test.js"
   },
   "peerDependencies": {
     "@ckeditor/ckeditor5-clipboard": ">=47.0.0",
     "@ckeditor/ckeditor5-core": ">=47.0.0",
-    "@ckeditor/ckeditor5-engine": ">=47.0.0"
+    "@ckeditor/ckeditor5-engine": ">=47.0.0",
+    "@ckeditor/ckeditor5-icons": ">=47.0.0",
+    "@ckeditor/ckeditor5-ui": ">=47.0.0"
   },
   "devDependencies": {
-    "@ckeditor/ckeditor5-clipboard": "^47.5.0",
-    "@ckeditor/ckeditor5-core": "^47.5.0",
-    "@ckeditor/ckeditor5-engine": "^47.5.0",
+    "@ckeditor/ckeditor5-basic-styles": "47.5.0",
+    "@ckeditor/ckeditor5-clipboard": "47.5.0",
+    "@ckeditor/ckeditor5-core": "47.5.0",
+    "@ckeditor/ckeditor5-engine": "47.5.0",
+    "@ckeditor/ckeditor5-icons": "47.5.0",
+    "@ckeditor/ckeditor5-paragraph": "47.5.0",
+    "@ckeditor/ckeditor5-paste-from-office": "47.5.0",
+    "@ckeditor/ckeditor5-ui": "47.5.0",
     "jsdom": "^26.0.0"
   }
 }
