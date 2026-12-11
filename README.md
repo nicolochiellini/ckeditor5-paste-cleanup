@@ -38,7 +38,7 @@ ClassicEditor.create( element, {
 } );
 ```
 
-Requires CKEditor 5 v47 or later.
+Requires CKEditor 5 v47 or later; tested with 47.5 and 49.2.
 
 ## Configuration
 

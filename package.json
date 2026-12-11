@@ -1,6 +1,6 @@
 {
   "name": "ckeditor5-paste-cleanup",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "CKEditor 5 plugins that clean what is left over when pasting from Word, Google Docs, LibreOffice or web pages, plus \"Paste from Word\" and \"Paste as plain text\" toolbar buttons.",
   "keywords": [
     "ckeditor",
@@ -42,14 +42,14 @@
     "@ckeditor/ckeditor5-ui": ">=47.0.0"
   },
   "devDependencies": {
-    "@ckeditor/ckeditor5-basic-styles": "47.5.0",
-    "@ckeditor/ckeditor5-clipboard": "47.5.0",
-    "@ckeditor/ckeditor5-core": "47.5.0",
-    "@ckeditor/ckeditor5-engine": "47.5.0",
-    "@ckeditor/ckeditor5-icons": "47.5.0",
-    "@ckeditor/ckeditor5-paragraph": "47.5.0",
-    "@ckeditor/ckeditor5-paste-from-office": "47.5.0",
-    "@ckeditor/ckeditor5-ui": "47.5.0",
+    "@ckeditor/ckeditor5-basic-styles": "49.2.1",
+    "@ckeditor/ckeditor5-clipboard": "49.2.1",
+    "@ckeditor/ckeditor5-core": "49.2.1",
+    "@ckeditor/ckeditor5-engine": "49.2.1",
+    "@ckeditor/ckeditor5-icons": "49.2.1",
+    "@ckeditor/ckeditor5-paragraph": "49.2.1",
+    "@ckeditor/ckeditor5-paste-from-office": "49.2.1",
+    "@ckeditor/ckeditor5-ui": "49.2.1",
     "jsdom": "^26.0.0"
   }
 }
