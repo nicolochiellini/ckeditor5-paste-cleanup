@@ -8,3 +8,4 @@ export { default as PasteFromClipboardCommand } from './pastefromclipboardcomman
 export { DEFAULT_CONFIG, cleanFragment, normalizeConfig } from './cleaner.js';
 export { SOURCES, detectSource } from './sources.js';
 export { ClipboardReadError, createDataTransfer, readClipboard } from './clipboardreader.js';
+export { IconPastePlainText } from './icons.js';

@@ -5,9 +5,10 @@
 import { Plugin } from '@ckeditor/ckeditor5-core';
 import { ClipboardPipeline } from '@ckeditor/ckeditor5-clipboard';
 import { ButtonView, Notification } from '@ckeditor/ckeditor5-ui';
-import { IconImportWord, IconText } from '@ckeditor/ckeditor5-icons';
+import { IconImportWord } from '@ckeditor/ckeditor5-icons';
 
 import PasteFromClipboardCommand from './pastefromclipboardcommand.js';
+import { IconPastePlainText } from './icons.js';
 
 // The labels by UI language: the editor's `language` config. English when not listed.
 const LABELS = {
@@ -61,6 +62,9 @@ export default class PasteButtons extends Plugin {
 		const editor = this.editor;
 		const labels = { ...LABELS.en, ...LABELS[ editor.locale.uiLanguage ] };
 
+		// `pasteButtons.withText: true` shows the label next to the icon, like a CKEditor 4 toolbar.
+		editor.config.define( 'pasteButtons', { withText: false } );
+
 		editor.commands.add( 'pasteFromWord', new PasteFromClipboardCommand( editor, 'html' ) );
 		editor.commands.add( 'pastePlainText', new PasteFromClipboardCommand( editor, 'text' ) );
 
@@ -70,7 +74,7 @@ export default class PasteButtons extends Plugin {
 		}
 
 		this._addButton( 'pasteFromWord', labels.pasteFromWord, IconImportWord, labels );
-		this._addButton( 'pastePlainText', labels.pastePlainText, IconText, labels );
+		this._addButton( 'pastePlainText', labels.pastePlainText, IconPastePlainText, labels );
 	}
 
 	_addButton( name, label, icon, labels ) {
@@ -80,7 +84,7 @@ export default class PasteButtons extends Plugin {
 			const command = editor.commands.get( name );
 			const button = new ButtonView( locale );
 
-			button.set( { label, icon, tooltip: true } );
+			button.set( { label, icon, tooltip: true, withText: Boolean( editor.config.get( 'pasteButtons.withText' ) ) } );
 			button.bind( 'isEnabled' ).to( command, 'isEnabled' );
 
 			this.listenTo( button, 'execute', async () => {

@@ -93,6 +93,8 @@ When the clipboard cannot be read (refused, plain HTTP, old browser) the editor 
 that suggests Ctrl+V and Ctrl+Shift+V instead. Labels and messages are in English and Italian
 (the editor's `language`); the commands `pasteFromWord` and `pastePlainText` can be run from code.
 
+To show the labels next to the icons, as in CKEditor 4, set `pasteButtons: { withText: true }`.
+
 ## How it works
 
 The plugin listens to `ClipboardPipeline#inputTransformation` with priority 500: after
