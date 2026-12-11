@@ -1,0 +1,48 @@
+{
+  "name": "ckeditor5-paste-cleanup",
+  "version": "0.1.0",
+  "description": "CKEditor 5 plugin that cleans the styles, classes and attributes left over when pasting from Word, Google Docs, LibreOffice or web pages.",
+  "keywords": [
+    "ckeditor",
+    "ckeditor5",
+    "ckeditor5-plugin",
+    "paste",
+    "word",
+    "google-docs",
+    "clipboard"
+  ],
+  "license": "MIT",
+  "author": "Nicolò Chiellini",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nicolochiellini/ckeditor5-paste-cleanup.git"
+  },
+  "homepage": "https://github.com/nicolochiellini/ckeditor5-paste-cleanup#readme",
+  "bugs": {
+    "url": "https://github.com/nicolochiellini/ckeditor5-paste-cleanup/issues"
+  },
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --import ./tests/setup.js --test tests/*.test.js"
+  },
+  "peerDependencies": {
+    "@ckeditor/ckeditor5-clipboard": ">=47.0.0",
+    "@ckeditor/ckeditor5-core": ">=47.0.0",
+    "@ckeditor/ckeditor5-engine": ">=47.0.0"
+  },
+  "devDependencies": {
+    "@ckeditor/ckeditor5-clipboard": "^47.5.0",
+    "@ckeditor/ckeditor5-core": "^47.5.0",
+    "@ckeditor/ckeditor5-engine": "^47.5.0",
+    "jsdom": "^26.0.0"
+  }
+}
